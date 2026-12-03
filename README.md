@@ -13,8 +13,8 @@ Both run on Linux and macOS.
 ## Install
 
 ```sh
-herdr plugin install <owner>/<repo>/herdr-task
-herdr plugin install <owner>/<repo>/herdr-ctx
+herdr plugin install kdebacker/herdr-plugins/herdr-task
+herdr plugin install kdebacker/herdr-plugins/herdr-ctx
 ```
 
 herdr shows the manifest and the commands it will run before installing.

@@ -91,7 +91,7 @@ Without this file, the picker lists every profile from
 ## Install
 
 ```sh
-herdr plugin install <owner>/<repo>/herdr-ctx
+herdr plugin install kdebacker/herdr-plugins/herdr-ctx
 herdr plugin action invoke herdr-ctx.setup                 # see "Fixed script paths"
 mkdir -p "$(herdr plugin config-dir herdr-ctx)"
 $EDITOR "$(herdr plugin config-dir herdr-ctx)/contexts"     # start from contexts.example
@@ -122,7 +122,7 @@ tab_bar_right = [
 ```
 
 Update with `herdr plugin update herdr-ctx`. Pin a release with
-`herdr plugin install <owner>/<repo>/herdr-ctx --ref v1.0.0`.
+`herdr plugin install kdebacker/herdr-plugins/herdr-ctx --ref v1.0.0`.
 
 ### Fixed script paths
 

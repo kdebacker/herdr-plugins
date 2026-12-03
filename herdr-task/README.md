@@ -22,7 +22,7 @@ Requires `task`, `fzf` (0.58+), `jq`, and `python3` (3.11+) on PATH.
 ## Install
 
 ```sh
-herdr plugin install <owner>/<repo>/herdr-task
+herdr plugin install kdebacker/herdr-plugins/herdr-task
 ```
 
 Update with `herdr plugin update herdr-task`.
