@@ -1,0 +1,24 @@
+# herdr-task — fuzzy-pick a Taskfile task and run it in a split below.
+id = "herdr-task"
+name = "herdr-task"
+version = "0.3.0"
+description = "Fuzzy search Taskfile tasks (task --list-all) with fzf and run the selection in a split below."
+min_herdr_version = "0.9.0"
+platforms = ["linux", "macos"]
+
+# Popup picker. Pane commands run with cwd = invoking pane's cwd, so locate the
+# script via HERDR_PLUGIN_ROOT.
+[[panes]]
+id = "task-picker"
+title = "─ Run task ─"
+placement = "popup"
+width = "60%"
+height = "50%"
+command = ["bash", "-c", "exec bash \"$HERDR_PLUGIN_ROOT/scripts/task-picker.sh\""]
+
+# Bind this action to a key: command = "herdr-task.pick"
+[[actions]]
+id = "pick"
+title = "Run Taskfile task"
+description = "Fuzzy search Taskfile tasks and run the selection in a split below."
+command = ["bash", "scripts/open-picker.sh", "task-picker"]

@@ -1,0 +1,14 @@
+# herdr-ctx contexts. Copy to: $(herdr plugin config-dir herdr-ctx)/contexts
+# One context per line: <name> [key=value ...]. See the README for all keys.
+# A "defaults" line sets defaults for the lines below it.
+
+defaults region=eu-west-1 namespace=default
+
+# AWS/EKS: profile defaults to <name>, cluster to EKS-<profile>-private.
+kube-dev
+kube-prd    namespace=monitoring
+data-dev    profile=data-dev cluster=EKS-data-dev-private region=eu-central-1
+billing-dev cluster=none                 # AWS only, no kubeconfig
+
+# OpenShift: any line with server=.
+ocp-dev     server=https://api.cluster1.example.com:6443 username=jdoe

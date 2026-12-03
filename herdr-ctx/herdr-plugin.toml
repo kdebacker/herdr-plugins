@@ -1,0 +1,39 @@
+# herdr-ctx — pick an AWS/EKS or OpenShift context for a herdr workspace.
+# Every zsh shell in the workspace loads it via scripts/shell.zsh; the tab bar
+# and sidebar show it.
+id = "herdr-ctx"
+name = "herdr-ctx"
+version = "0.4.0"
+description = "Switch a workspace's AWS profile + EKS kubeconfig, or OpenShift login, with fzf; shells load it silently and the tab bar/sidebar show it."
+min_herdr_version = "0.9.0"
+platforms = ["linux", "macos"]
+
+# Popup picker. Runs SSO login / oc login / kubeconfig generation itself, then records the
+# context for the invoking pane's workspace.
+[[panes]]
+id = "picker"
+title = "─ Switch context ─"
+placement = "popup"
+width = "70%"
+height = "50%"
+command = ["bash", "-c", "exec bash \"$HERDR_PLUGIN_ROOT/scripts/picker.sh\""]
+
+# Bind this action to a key: command = "herdr-ctx.pick"
+[[actions]]
+id = "pick"
+title = "Switch context"
+description = "Fuzzy pick an AWS/EKS or OpenShift context for the workspace (applied by scripts/shell.zsh)."
+command = ["bash", "scripts/open-picker.sh", "picker"]
+
+# Copies status.sh and shell.zsh to a fixed path
+# (~/.local/state/herdr/plugins/herdr-ctx/bin/) for config.toml and ~/.zshrc.
+# Also runs at every herdr startup and before each pick; invoke it once after
+# installing: herdr plugin action invoke herdr-ctx.setup
+[[actions]]
+id = "setup"
+title = "Install herdr-ctx shell and status scripts"
+description = "Copy status.sh and shell.zsh to ~/.local/state/herdr/plugins/herdr-ctx/bin/."
+command = ["bash", "scripts/install-shims.sh"]
+
+[[startup]]
+command = ["bash", "scripts/install-shims.sh"]

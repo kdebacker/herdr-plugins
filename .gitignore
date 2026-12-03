@@ -1,0 +1,3 @@
+# Personal context lists don't belong in the repo; see herdr-ctx/contexts.example.
+contexts
+!contexts.example
